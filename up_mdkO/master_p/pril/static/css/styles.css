@@ -1,0 +1,177 @@
+body {
+    margin: 0;
+    background: #FFFFFF;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.header {
+    background: #F4E8D3;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    height: 64px;
+    width: auto;
+    margin-right: 20px;
+}
+
+.title {
+    font-size: 28px;
+    color: #67BA80;
+}
+
+.page-title {
+    margin: 10px auto 30px auto;
+    width: fit-content;
+    padding: 10px 25px;
+    border-radius: 15px;
+    background: #F4E8D3;
+    font-size: 22px;
+    color: #67BA80;
+}
+
+.card {
+    margin: 20px auto;
+    width: 70%;
+    background: #F4E8D3;
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.left, .right {
+    font-size: 16px;
+    color: #67BA80;
+}
+
+.btn, .edit-btn, .history-btn {
+    background: #67BA80;
+    padding: 5px 5px;
+    text-decoration: none;
+    color: white;
+    border-radius: 10px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.form-card {
+    width: 60%;
+    background: #F4E8D3;
+    margin: 40px auto;
+    padding: 40px;
+    border-radius: 20px;
+}
+
+.form-row {
+    margin: 15px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+label {
+    font-size: 18px;
+    color: #67BA80;
+    width: 40%;
+}
+
+input, select {
+    width: 55%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #CCCCCC;
+}
+
+.sales-card {
+    width: 60%;
+    background: #F4E8D3;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+.page-title-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 40px auto;
+    width: 70%;
+}
+
+.add-btn {
+    background: #67BA80;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+    display: inline-block;
+}
+
+.add-btn:hover {
+    opacity: 0.8;
+}
+
+.messages-container {
+    width: 70%;
+    margin: 20px auto;
+}
+
+.message {
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.message-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.message-warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+.message-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+.calculation-card {
+    width: 70%;
+    background: #F4E8D3;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+.calculation-title {
+    text-align: center;
+    color: #67BA80;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.add-button-container {
+    width: 70%;
+    margin: 20px auto;
+    text-align: left;
+}

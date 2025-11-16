@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+<!-- Шапка страницы -->
+<div class="header">
+    <div class="logo"><img src="{% static 'logo.png' %}" alt="МастерПол" width="70" height="70" style="margin-right: 15px;"></div>
+    <div class="title">Мастер Пол</div>
+</div>
+
+<!-- Блок для отображения сообщений -->
+{% if messages %}
+<div class="messages-container">
+    {% for message in messages %}
+    <div class="message message-{{ message.tags }}">
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- Заголовок страницы редактирования -->
+<h2 class="page-title">Редактирование</h2>
+
+<!-- Карточка с формой для ввода данных -->
+<div class="form-card">
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Поле выбора типа партнера -->
+        <div class="form-row">
+            <label>Тип партнера:</label>
+            <select name="partner_type">
+                {% for pt in partner_types %}
+                <option value="{{ pt.id_partner_type }}"
+                        {% if partner and partner.partner_type.id_partner_type == pt.id_partner_type %}selected{% endif %}>
+                    {{ pt.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Поле ввода наименования партнера -->
+        <div class="form-row">
+            <label>Наименование партнера:</label>
+            <input type="text" name="name" value="{{ partner.name|default:'' }}">
+        </div>
+
+        <!-- Поле выбора директора -->
+        <div class="form-row">
+            <label>Директор:</label>
+            <select name="director">
+                {% for d in directors %}
+                <option value="{{ d.id_director }}"
+                        {% if partner and partner.director.id_director == d.id_director %}selected{% endif %}>
+                    {{ d }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Поле ввода номера телефона -->
+        <div class="form-row">
+            <label>Номер телефона:</label>
+            <input type="text" name="phone" value="{{ partner.phone|default:'' }}">
+        </div>
+
+        <!-- Поле ввода рейтинга -->
+        <div class="form-row">
+            <label>Рейтинг:</label>
+            <input type="number" name="rating" min="1">
+        </div>
+
+        <!-- Поле выбора адреса -->
+        <div class="form-row">
+            <label>Адрес:</label>
+            <select name="address">
+                {% for a in addresses %}
+                <option value="{{ a.id_address }}"
+                        {% if partner and partner.address.id_address == a.id_address %}selected{% endif %}>
+                    {{ a }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Поле ввода email -->
+        <div class="form-row">
+            <label>Email:</label>
+            <input type="email" name="email" value="{{ partner.email|default:'' }}">
+        </div>
+
+        <div class="form-row">
+            <label>Инн:</label>
+            <input type="inn" name="inn" value="{{ partner.inn|default:'' }}">
+        </div>
+
+        <!-- Кнопки действий -->
+        <div class="buttons">
+            <a href="{% url 'partners_list' %}" class="btn">Отмена</a>
+            <button class="btn" type="submit">Добавить/Изменить</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

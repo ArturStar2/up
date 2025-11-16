@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список партнеров</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">
+        <img src="{% static 'logo.png' %}" alt="МастерПол" width="70" height="70" style="margin-right: 15px;">
+    </div>
+    <div class="title">Мастер Пол</div>
+</div>
+
+<!-- Блок для отображения системных сообщений -->
+<!-- Сообщения показываются после определенных действий -->
+{% if messages %}
+<div class="messages-container">
+    {% for message in messages %}
+    <!-- Каждое сообщение имеет класс в зависимости от типа (success, error, warning, info) -->
+    <div class="message message-{{ message.tags }}">
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- Кнопка добавления нового партнера -->
+<div class="add-button-container">
+    <a href="{% url 'partner_add' %}" class="btn add-btn">Добавить партнера</a>
+</div>
+
+<h2 class="page-title">Список партнеров</h2>
+
+<!-- Форма для расчета количества материала для производства -->
+<div class="calculation-card">
+    <h3 class="calculation-title">Расчет количества материала для производства</h3>
+
+    <!-- Форма отправляет POST запрос на сервер для расчета -->
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Поле выбора типа продукции -->
+        <div class="form-row">
+            <label>Тип продукции:</label>
+            <select name="product_type" required>
+                <option value="">Выберите тип продукции</option>
+                {% for pt in product_types %}
+                <option value="{{ pt.id_product_type }}">{{ pt.name }} (коэф: {{ pt.coefficient }})</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Поле выбора типа материала -->
+        <div class="form-row">
+            <label>Тип материала:</label>
+            <select name="material_type" required>
+                <option value="">Выберите тип материала</option>
+                {% for mt in material_types %}
+                <!-- Отображение названия и процента брака для информации -->
+                <option value="{{ mt.id_material_type }}">{{ mt.name }} (брак: {{ mt.defect }}%)</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Поле ввода количества производимой продукции -->
+        <div class="form-row">
+            <label>Количество продукции:</label>
+            <!-- Минимальное значение 1, так как нельзя произвести 0 или отрицательное количество -->
+            <input type="number" name="product_quantity" min="1" required>
+        </div>
+
+        <!-- Поле ввода первого параметра (длина) -->
+        <div class="form-row">
+            <label>Длина (м):</label>
+            <input type="number" name="param1">
+        </div>
+
+        <!-- Поле ввода второго параметра (ширина) -->
+        <div class="form-row">
+            <label>Ширина (м):</label>
+            <input type="number" name="param2">
+        </div>
+
+        <!-- Кнопка отправки формы -->
+        <div class="buttons">
+            <button type="submit" name="calculate_material" class="btn">Рассчитать материал</button>
+        </div>
+    </form>
+</div>
+
+<!-- Основной блок страницы - отображение списка партнеров -->
+{% for item in partners_data %}
+<div class="card">
+    <div class="left">
+        <b>{{ item.partner.partner_type.name }} | {{ item.partner.name }}</b><br>
+        Директор: {{ item.partner.director }}<br>
+        {{ item.partner.phone }}<br>
+        Рейтинг: {{ item.partner.rating }}
+    </div>
+
+    <div class="right">
+        <!-- Рассчитанная скидка -->
+        {{ item.discount }}%<br>
+        <a class="history-btn" href="{% url 'sales_history' item.partner.id_partner %}">История</a><br><br>
+        <a class="edit-btn" href="{% url 'partner_edit' item.partner.id_partner %}">✏️</a>
+    </div>
+</div>
+{% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>История продаж</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+<!-- Шапка страницы -->
+<div class="header">
+    <div class="logo"><img src="{% static 'logo.png' %}" alt="МастерПол" width="70" height="70" style="margin-right: 15px;"></div>
+    <div class="title">Мастер Пол</div>
+</div>
+
+<!-- Блок для отображения сообщений -->
+{% if messages %}
+<div class="messages-container">
+    {% for message in messages %}
+    <div class="message message-{{ message.tags }}">
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- Заголовок с именем партнера -->
+<h2 class="page-title">История продаж: {{ partner.name }}</h2>
+
+<!-- Цикл для отображения истории продаж -->
+{% for sale in sales %}
+<div class="sales-card">
+    <!-- Наименование проданной продукции -->
+    <div class="form-row">
+        <label>Наименование продукции:</label>
+        <input disabled value="{{ sale.product.name }}">
+    </div>
+
+    <!-- Количество проданной продукции -->
+    <div class="form-row">
+        <label>Количество:</label>
+        <input disabled value="{{ sale.product_quantity }}">
+    </div>
+
+    <!-- Дата продажи -->
+    <div class="form-row">
+        <label>Дата продажи:</label>
+        <input disabled value="{{ sale.sale_date }}">
+    </div>
+</div>
+{% endfor %}
+
+<!-- Кнопка закрытия - возврат к списку партнеров -->
+<div class="buttons">
+    <a href="{% url 'partners_list' %}" class="btn">Закрыть</a>
+</div>
+
+</body>
+</html>
